@@ -1,0 +1,230 @@
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box; 
+}
+
+body {
+    background-color: #F4F7FC;
+    font-family: sans-serif;
+}
+
+.head {
+    background-color: #0b33b9c6;
+    color: white;
+    display: flex;
+    justify-content: space-around; 
+    padding: 10px 40px;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+
+.icon {
+    display: none; /* Mặc định ẩn icon 3 gạch trên PC */
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.search input {
+    background-color: #3D85ED;
+    border-radius: 16px;
+    width: 400px;
+    padding: 8px 15px;
+    border: none;
+    outline: none;
+    color: white;
+}
+
+.search input::placeholder {
+    color: #e0e0e0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #EFF4FD;
+    display: inline-block;
+    margin: 0 16px;
+    font-size: 18px;
+}
+
+.homemag {
+    margin-top: 80px; /* Cách top để không bị header che mất */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Căn giữa toàn bộ nội dung */
+}
+
+.section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.introduce {
+    background-color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    width: 90%; /* Dùng % để linh hoạt, max-width để giới hạn */
+    max-width: 1000px; /* Không to quá 1000px */
+    border-radius: 10px;
+    padding: 24px;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Thêm bóng mờ cho đẹp */
+}
+
+.sum {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.studyed, .recomend {
+    width: 90%;
+    max-width: 1000px; /* Căn thẳng hàng với thẻ Introduce */
+    margin-bottom: 40px;
+}
+
+.title {
+    color: #3D85ED;
+    margin-bottom: 20px;
+    font-weight: 900;
+    font-size: 22px;
+}
+
+/* Flex Container cho các Card */
+.study-content, .recoment-card {
+    display: flex;
+    flex-wrap: wrap; /* TỰ ĐỘNG XUỐNG DÒNG NẾU HẾT CHỖ */
+    gap: 30px;
+    justify-content: flex-start; /* Căn trái */
+}
+.sec-study, .cardbox {
+    background-color: #FFFFFF;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: all 0.3s ease;
+    overflow: hidden; /* Cắt phần thừa nếu ảnh to quá */
+    
+    /* CÔNG THỨC FLEX LINH HOẠT (Fix lỗi máy tính không full) */
+    flex: 1 1 300px; /* Co giãn, kích thước cơ sở là 300px */
+    max-width: 32%; /* Trên PC tối đa là 3 cột (khoảng 32%) */
+    
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.sec-study {
+    flex: 1 1 300px;  /* Cơ bản 300px */
+    max-width: 31%;   /* Tối đa chiếm khoảng 1/3 dòng */
+}
+.cardbox {
+    flex: 1 1 450px;  /* Cơ bản to hơn (450px) */
+    max-width: 48%;   /* Tối đa chiếm gần 1/2 dòng (để chừa chỗ cho gap) */
+}
+
+.sec-study:hover, .cardbox:hover {
+    transform: translateY(-5px);
+}
+
+.sec-study img, .cardbox img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* CẮT ẢNH VỪA KHUNG, KHÔNG BỊ MÉO */
+}
+
+.card, .bodycard {
+    padding: 0 20px;
+}
+
+.card div, .bodycard h3 {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.btn, .book button {
+    background-color: #0D6EFD;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: calc(100% - 40px); /* Trừ padding 2 bên */
+    margin: 10px 20px 20px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* (DÀNH CHO ĐIỆN THOẠI) === */
+@media (max-width: 768px) {
+    /* Header */
+    .head {
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+    }
+    
+    .search, .navbar a {
+        display: none; /* Ẩn Search và Menu chữ */
+    }
+
+    .icon {
+        display: block; /* Hiện menu 3 gạch */
+    }
+
+    /* Thẻ Introduce dọc */
+    .introduce {
+        width: 95%;
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    /* Container Card full màn hình */
+    .studyed, .recomend {
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .sec-study, .cardbox {
+        max-width: 100%; /* Cho phép to hết cỡ */
+        flex-basis: 100%; /* Ép chiếm 100% dòng */
+    }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+    
+    .head {
+        padding: 10px 15px; 
+        gap: 10px; 
+    }
+
+    .search input {
+        width: 220px; 
+    }
+
+    .navbar a {
+        margin: 0 8px; 
+        font-size: 16px; 
+    }
+    
+    .sec-study {
+        flex: 1 1 300px;
+        max-width: 48%; 
+    }
+    .cardbox {
+        flex: 1 1 300px;
+        max-width: 48%; /* Đảm bảo nó cũng là 2 cột đều nhau */
+    }
+    .study-content, .recoment-card {
+        justify-content: center; /* Nếu lẻ 1 card thì nó nằm giữa cho đẹp */
+    }
+}

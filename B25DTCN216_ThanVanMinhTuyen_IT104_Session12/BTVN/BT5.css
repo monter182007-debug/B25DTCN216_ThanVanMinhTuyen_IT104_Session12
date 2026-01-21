@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #F9FAFC;
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.faq-section {
+    max-width: 800px; /* Giới hạn chiều rộng cho giống form */
+    width: 100%;
+}
+
+.faq-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tag {
+    background-color: #EBEBFF;
+    color: #5856D6;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.faq-header h1 {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.faq-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+.faq-list {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden; /* Bo góc cả nội dung bên trong */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.faq-item {
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.faq-item:last-child {
+    border-bottom: none; 
+}
+
+.question {
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    color: #444;
+    transition: 0.3s;
+}
+
+.question:hover {
+    background-color: #f9f9f9;
+}
+
+
+.answer {
+    padding: 0 25px 25px 25px;
+    color: #555;
+    line-height: 1.6;
+    display: none; /* Mặc định ẩn đi */
+}
+
+.faq-item.active .question {
+    background-color: #5856D6; 
+    color: white;
+}
+
+.faq-item.active .answer {
+    display: block; 
+    padding-top: 20px; 
+}
+.faq-item.active {
+    background-color: white; 
+}

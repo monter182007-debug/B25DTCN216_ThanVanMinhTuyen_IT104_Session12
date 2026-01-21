@@ -1,0 +1,157 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #F9FAFC;
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.content {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.head {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.tag {
+    background-color: #EBEBFF;
+    color: #5856D6;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.head h1 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.head p {
+    color: #666;
+    font-size: 16px;
+}
+
+.section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: white;
+    width: 350px;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #EEEEEE;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.price {
+    font-size: 32px;
+    font-weight: bold;
+    color: #5856D6;
+    margin-bottom: 20px;
+}
+
+.price span {
+    font-size: 16px;
+    color: #999;
+    font-weight: normal;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #EEEEEE;
+    margin-bottom: 20px;
+}
+
+.features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+.features li {
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.features li.active span {
+    color: #00C853; 
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.features li.inactive {
+    color: #999;
+}
+
+.features li.inactive span {
+    color: #999;
+}
+
+.btn-outline {
+    background-color: white;
+    color: #2F80ED;
+    border: 1px solid #2F80ED;
+    padding: 12px;
+    width: 100%;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-fill {
+    background-color: #0D6EFD;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-outline:hover {
+    background-color: #F0F7FF;
+}
+
+.btn-fill:hover {
+    background-color: #0b5ed7;
+}
+
+.highlight {
+    border: 2px solid #5856D6; 
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
